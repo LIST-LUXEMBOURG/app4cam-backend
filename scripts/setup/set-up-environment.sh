@@ -62,8 +62,6 @@ echo "$USERNAME ALL=(ALL) NOPASSWD: /usr/bin/v4l2-ctl" | su -c 'EDITOR="tee -a" 
 echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/reset-lights.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/set-alternating-lights.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/upgrade.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
-echo "$USERNAME ALL=(ALL) NOPASSWD: /sbin/reboot" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
-echo "$USERNAME ALL=(ALL) NOPASSWD: /sbin/shutdown" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 echo "motion ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/use-recording-leds.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 echo "motion ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/use-triggering-leds.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 
@@ -73,6 +71,8 @@ if [ "$device_type" = '1' ]; then
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/raspberry-pi/get-input-voltage.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/raspberry-pi/set-camera-focus.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/raspberry-pi/write-system-time-to-rtc.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
+  echo "$USERNAME ALL=(ALL) NOPASSWD: /usr/sbin/reboot" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
+  echo "$USERNAME ALL=(ALL) NOPASSWD: /usr/sbin/shutdown" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 elif [ "$device_type" = '2' ]; then
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/variscite/access-point/change-access-point-name-or-password.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/variscite/access-point/get-access-point-password.sh" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
@@ -80,6 +80,8 @@ elif [ "$device_type" = '2' ]; then
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/variscite/light-control/lightctl" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/variscite/rtc/set_time" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
   echo "$USERNAME ALL=(ALL) NOPASSWD: /home/$USERNAME/app4cam-backend/scripts/runtime/variscite/rtc/sleep_until" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
+  echo "$USERNAME ALL=(ALL) NOPASSWD: /sbin/reboot" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
+  echo "$USERNAME ALL=(ALL) NOPASSWD: /sbin/shutdown" | su -c 'EDITOR="tee -a" visudo -f /etc/sudoers.d/app4cam'
 fi
 
 # Create data and folder.
