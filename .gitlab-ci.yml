@@ -6,6 +6,10 @@
 
 image: alpine:latest
 
+default:
+  tags:
+    - leo
+
 # This folder is cached between builds
 # https://docs.gitlab.com/ee/ci/yaml/index.html#cache
 cache:
@@ -26,8 +30,6 @@ stages:
 test:
   image: node:22-alpine
   stage: test
-  tags:
-    - oceb
   script:
     - npm ci
     - npx prettier --check .
@@ -41,8 +43,6 @@ test:
 sast:
   stage: analyse
   when: manual
-  tags:
-    - oceb
 
 include:
   - template: Security/SAST.gitlab-ci.yml
@@ -50,8 +50,6 @@ include:
 build:
   image: node:22-alpine
   stage: build
-  tags:
-    - oceb
   script:
     - apk add git
     - npm run build
@@ -69,8 +67,6 @@ build:
 
 deploy-raspberry-pi:
   stage: deploy
-  tags:
-    - oceb
   environment:
     name: Raspberry Pi testing
     url: http://$RASPBERRY_PI_HOST
@@ -120,8 +116,6 @@ deploy-raspberry-pi:
 
 deploy-variscite-newtcam:
   stage: deploy
-  tags:
-    - oceb
   environment:
     name: Variscite NEWTCAM testing
     url: http://$VARISCITE_NEWTCAM_HOST
